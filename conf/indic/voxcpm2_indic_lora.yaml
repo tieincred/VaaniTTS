@@ -1,0 +1,92 @@
+# ---------------------------------------------------------------------------
+# VoxCPM2 LoRA fine-tune — Indic (multi-language, or one Indic speaker)
+#
+#   python scripts/train_voxcpm_finetune.py --config_path conf/indic/voxcpm2_indic_lora.yaml
+#
+# Full walkthrough: README_INDIC_FINETUNING.md
+#
+# Every key here must be a parameter of train() in scripts/train_voxcpm_finetune.py --
+# the YAML is splatted straight in as train(**yaml_args), so an unknown key is an
+# immediate TypeError rather than a silently ignored setting.
+# ---------------------------------------------------------------------------
+
+pretrained_path: /workspace/openbmb/VoxCPM2          # local dir with config.json + audiovae + tokenizer
+train_manifest: /workspace/manifests/train.jsonl     # from data_prep/split_manifest.py
+val_manifest: /workspace/manifests/val.jsonl         # "" disables validation entirely
+
+# ── Audio rates ────────────────────────────────────────────────────────────
+# sample_rate MUST equal the AudioVAE encoder rate; the trainer asserts this at startup
+# and aborts. Source clips at other rates are fine — the dataloader resamples on decode.
+sample_rate: 16000
+out_sample_rate: 48000        # decoder output rate, used only for TensorBoard audio previews
+
+# ── Batch / schedule ───────────────────────────────────────────────────────
+# Effective batch = batch_size × grad_accum_steps × world_size.
+# Indic corpora are long-tailed in clip length, so keep batch_size small and buy the
+# effective batch back with accumulation — one 25 s clip in a batch of 8 sets the padded
+# length for the whole batch.
+batch_size: 2
+grad_accum_steps: 8           # effective batch 16 on a single GPU
+num_workers: 8                # resampling 48 kHz -> 16 kHz on the fly is CPU work; raise if steps/s stalls
+
+# num_iters is the real loop bound. max_steps only sets the cosine-decay horizon, so
+# leaving them unequal means the LR schedule does not line up with where training stops:
+# max_steps > num_iters ends mid-decay at a still-high LR, max_steps < num_iters trains
+# the tail at ~0. Keep them equal unless you specifically want that.
+num_iters: 4000
+max_steps: 4000
+warmup_steps: 200
+
+learning_rate: 0.0001         # 1e-4: LoRA tolerates ~10x the full-finetune LR
+weight_decay: 0.01
+max_grad_norm: 1.0            # 0 disables clipping; keep it on for noisy scraped corpora
+
+log_interval: 20
+valid_interval: 500           # each validation runs the whole val loader *and* generates audio
+save_interval: 500
+
+save_path: /workspace/checkpoints/indic_lora
+tensorboard: /workspace/logs/indic_lora
+
+# ── Losses ─────────────────────────────────────────────────────────────────
+lambdas:
+  loss/diff: 1.0              # flow-matching / diffusion loss on the acoustic features
+  loss/stop: 1.0              # EOS head
+
+# Up-weights the positive (EOS) class inside loss/stop. The stop target is ONE positive
+# frame per sequence, so at ~30 patches the "stop here" signal is ~3% of the stop
+# gradient and the head drifts toward "keep going" — the runaway/babble failure. Raising
+# lambdas["loss/stop"] does NOT fix this: it scales positives and negatives together and
+# leaves the ratio untouched.
+#
+# 1.0 = off. Start around (median patches)/3 — validate_manifest.py prints the patched
+# frame percentiles for your corpus — then watch val loss/stop and the truncation rate,
+# because the opposite failure is cutting words off early.
+stop_pos_weight: 1.0
+
+# ── Sample-length cap ──────────────────────────────────────────────────────
+# Samples longer than max_batch_tokens // batch_size estimated tokens are DROPPED (not
+# truncated), silently. With batch_size 2 this keeps clips up to ~4096 tokens.
+# Caveat worth knowing: this caps the *patched* sequence, while the diffusion estimator
+# runs on the unpatched VAE frames — roughly patch_size× longer, and attention memory is
+# quadratic in that. So it under-predicts peak memory by ~patch_size²; treat it as a
+# corpus filter, not an OOM guarantee.
+max_batch_tokens: 8192
+
+# ── LoRA ───────────────────────────────────────────────────────────────────
+# r=32 for a 12-language Indic adapter: a new script/phonology needs more capacity than
+# the r=8 used for single-voice style transfer. For one speaker on a few hundred clips,
+# drop to r=8/alpha=16 and 1000-2000 iters — r=32 on 500 clips memorises.
+lora:
+  enable_lm: true             # MiniCPM4 backbone (text/semantic side) — the language lever
+  enable_dit: true            # local DiT (acoustic side) — the timbre/prosody lever
+  enable_proj: false
+  r: 32
+  alpha: 32
+  dropout: 0.0
+
+# Written into the checkpoint's lora_config.json so inference can find the base weights.
+# distribute: true swaps the local pretrained_path for hf_model_id — set it only when you
+# publish the adapter, otherwise the recorded base path won't exist on the loading machine.
+# hf_model_id: "openbmb/VoxCPM2"
+# distribute: false

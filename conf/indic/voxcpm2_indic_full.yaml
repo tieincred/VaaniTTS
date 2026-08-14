@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# VoxCPM2 FULL fine-tune (SFT) — large multi-language Indic corpus
+#
+#   python scripts/train_voxcpm_finetune.py --config_path conf/indic/voxcpm2_indic_full.yaml
+#
+# Use this when you are adding languages/scripts the base model handles badly and you have
+# hundreds of hours. For one speaker or one language on <50 h, LoRA
+# (conf/indic/voxcpm2_indic_lora.yaml) gets there faster and cannot forget the other 11.
+#
+# Full walkthrough: README_INDIC_FINETUNING.md
+# ---------------------------------------------------------------------------
+
+pretrained_path: /workspace/openbmb/VoxCPM2
+train_manifest: /workspace/manifests/train.jsonl
+val_manifest: /workspace/manifests/val.jsonl
+
+sample_rate: 16000            # must equal the AudioVAE encoder rate (asserted at startup)
+out_sample_rate: 48000        # decoder rate, for TensorBoard audio previews
+
+batch_size: 2
+grad_accum_steps: 8           # effective batch 16 per GPU
+num_workers: 8
+
+# num_iters is the loop bound; max_steps only sets the cosine horizon. Keep them equal.
+num_iters: 200000
+max_steps: 200000
+warmup_steps: 2000
+
+learning_rate: 0.00001        # 1e-5. Full-finetune LRs above ~3e-5 visibly damage the
+                              # languages that are NOT in your corpus.
+weight_decay: 0.01
+max_grad_norm: 1.0
+
+log_interval: 50
+valid_interval: 2000
+save_interval: 2000           # each save writes model.safetensors + optimizer + scheduler; watch disk
+
+save_path: /workspace/checkpoints/indic_full
+tensorboard: /workspace/logs/indic_full
+
+lambdas:
+  loss/diff: 1.0
+  loss/stop: 1.0
+
+# See the LoRA config for the full rationale: this up-weights the single positive EOS
+# frame inside loss/stop, which is the lever for runaway/babble generations. 1.0 = off.
+stop_pos_weight: 1.0
+
+max_batch_tokens: 8192        # samples above max_batch_tokens // batch_size tokens are dropped
+
+# "adamw"     fused AdamW, fp32 optimizer state (~18 GB for a 2.3B full finetune —
+#             usually what saturates a 48 GB card before any batch is processed)
+# "adamw8bit" bitsandbytes AdamW8bit, ~4x less optimizer memory, all params still trainable.
+#             Needs: uv pip install bitsandbytes
+optimizer_type: adamw8bit

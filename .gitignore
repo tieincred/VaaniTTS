@@ -1,0 +1,86 @@
+launch.json
+.venv/
+__pycache__
+voxcpm.egg-info
+.DS_Store
+./pretrained_models/
+app_local.py
+
+# ---------------------------------------------------------------------------
+# Audio, archives and text dumps
+#
+# This repo holds code and configs only. Corpora, generated samples, reference
+# clips, transcript dumps and checkpoints stay on the training machines (or a
+# bucket) -- a single ft_samples*.zip is ~60 MB and GitHub rejects blobs > 100 MB.
+# ---------------------------------------------------------------------------
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.m4a
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.txt
+
+# Keep the few text files that are part of the project, not data
+!requirements*.txt
+!**/requirements*.txt
+!CMakeLists.txt
+
+# Upstream demo assets are code-adjacent (referenced by the README / app.py),
+# so they stay tracked despite the *.wav rule above.
+!examples/example.wav
+!examples/reference_speaker.wav
+
+# Model weights / checkpoints
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+pretrained_models/
+checkpoints/
+openbmb/
+
+# Training artefacts
+logs/
+runs/
+events.out.tfevents.*
+train.log
+train_setup_rank*.log
+bad_duration_samples.txt
+bad_duration_files.txt
+
+# Manifests and their caches (regenerate with data_prep/)
+manifests/
+*.jsonl
+.*_lengths_cache_*.json
+
+# Generated audio / experiment output trees
+ft_samples*/
+output_audio*/
+*_out/
+*_outputs/
+voice_clone_outputs/
+voxrefs*/
+en_hi_ref/
+cloned.wav
+output.wav
+
+# Python / tooling
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.env
+.idea/
+.vscode/
