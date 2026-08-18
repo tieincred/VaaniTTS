@@ -1,3 +1,5 @@
+![VoxCPM2 Indic — native script in, 48 kHz speech out](docs/assets/banner.png)
+
 # VoxCPM2 Indic
 
 [OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM) fine-tuned for 12 Indic languages. Apache 2.0.
