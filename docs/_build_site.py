@@ -126,7 +126,7 @@ HTML = r"""<!DOCTYPE html>
     <section>
       <div class="wrap">
         <h2>Listen</h2>
-        <p>Same two sentences in every language. Drop wavs into <code>docs/samples/</code> as <code>hi_01.wav</code>, <code>hi_02.wav</code>, and so on.</p>
+        <p>Same two sentences in every language, cloned from the reference clip on each card.</p>
         <div class="grid" id="langs"></div>
       </div>
     </section>
@@ -149,11 +149,26 @@ HTML = r"""<!DOCTYPE html>
   </footer>
   <script>
     const LANGS = __LANGS__;
+    const REF_EXT = {mr: "mp3"};
     const root = document.getElementById("langs");
     LANGS.forEach((L) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = "<h3>" + L.native + "</h3><div class='en'>" + L.en + "</div>";
+      const refWrap = document.createElement("div");
+      refWrap.innerHTML = "<div class='line'>Reference</div>";
+      const refAudio = document.createElement("audio");
+      refAudio.controls = true;
+      refAudio.preload = "none";
+      refAudio.src = "refs/" + L.code + "." + (REF_EXT[L.code] || "wav");
+      refAudio.addEventListener("error", () => {
+        const box = document.createElement("div");
+        box.className = "soon";
+        box.textContent = "reference missing";
+        refAudio.replaceWith(box);
+      });
+      refWrap.appendChild(refAudio);
+      card.appendChild(refWrap);
       [1, 2].forEach((n) => {
         const src = "samples/" + L.code + "_0" + n + ".wav";
         const text = n === 1 ? L.s1 : L.s2;

@@ -77,7 +77,7 @@ The released Hub checkpoint is a **full** fine-tune, not a LoRA adapter.
 
 ## Sample scripts
 
-Record or generate the two shared prompts in [docs/SAMPLE_SCRIPTS.md](./docs/SAMPLE_SCRIPTS.md). Name files `hi_01.wav`, `hi_02.wav`, … `en_02.wav` and put them in `docs/samples/`.
+The two shared prompts in [docs/SAMPLE_SCRIPTS.md](./docs/SAMPLE_SCRIPTS.md) are on the [sample page](https://tieincred.github.io/VoxCPM2-Indic/). Clips live in `docs/samples/` (`hi_01.wav`, `hi_02.wav`, …) and clone references in `docs/refs/`.
 
 ## Citation
 

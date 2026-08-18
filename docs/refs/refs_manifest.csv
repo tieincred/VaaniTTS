@@ -1,0 +1,13 @@
+language,file_in_zip,original_path,prompt_text
+Bengali,reference_bn_nandini.wav,/workspace/VoxCPM/voxrefsIndic/reference_bn_nandini.wav,তো মূলত আমাকে এটা করতেই হবে। কতক্ষণ লাগে এটা করতে?
+English,shivani_en_ref.wav,/workspace/b2_voxrefs/shivani/reference.wav,Thank you for calling DBC Bank customer support. My name is Shivani. How can I assist you today?
+Gujarati,gujrati_ref.wav,/workspace/VoxCPM/voxrefsIndic/gujrati_ref.wav,"આજે અમે બધા મિત્રો સાથે સુંદર બગીચામાં ફરીએ, હસીએ, વાતો કરીએ અને આનંદથી સમય પસાર કરીએ."
+Hindi,en_hi_ref.wav,/workspace/VoxCPM/voxrefsIndic/en_hi_ref.wav,"Hello, मैं आपकी सहायता के लिए यहाँ हूँ। Let me first understand your concern, फिर हम इसका best solution ढूंढेंगे।"
+Kannada,Kannada_book_f.348eda00db728f327c5b.wav,/workspace/VoxCPM/voxrefsIndic/Kannada_book_f.348eda00db728f327c5b.wav,ಅಧ್ಯಾಯ- 3 ಅನ್ಯರಾಷ್ಟ್ರಗಳೊಂದಿಗೆ ಭಾರತದ ಸಂಬಂಧ ಈ ಅಧ್ಯಾಯದಲ್ಲಿ ಕೆಳಗಿನ ಅಂಶಗಳನ್ನು ತಿಳಿಯುತ್ತೇವೆ.
+Malayalam,malayalam_ref.wav,/workspace/VoxCPM/voxrefsIndic/malayalam_ref.wav,ഇന്ന് ഞങ്ങൾ എല്ലാവരും മനോഹരമായ പാർക്കിൽ സന്തോഷത്തോടെ നടക്കുകയും സംസാരിക്കുകയും സമയം ആസ്വദിക്കുകയും ചെയ്യുന്നു.
+Marathi,adam_mr_11.mp3,/workspace/VoxCPM/voxrefsIndic/adam_mr_11.mp3,भात आणि ऊस ही पिके देशातील निम्म्याहून अधिक सिंचनाचे पाणी गिळंकृत करतात.
+Odia,odia_ref.wav,/workspace/VoxCPM/voxrefsIndic/odia_ref.wav,ଆଜି ଆମେ ସମସ୍ତେ ସୁନ୍ଦର ଉଦ୍ୟାନରେ ଏକାଠି ବୁଲି ହସି କଥାହେଇ ଖୁସିରେ ସମୟ କାଟୁଛୁ।
+Punjabi,PAN_F_HAPPY_00001.wav,/workspace/VoxCPM/voxrefsIndic/PAN_F_HAPPY_00001.wav,ਮੈਨੂੰ ਰਾਹਤ ਮਿਲੀ ਕੀ ਪੁਸਤਕ ਵਿਕਰੇਤਾ ਮੇਰੀਆਂ ਪੁਰਾਣੀਆਂ ਕਿਤਾਬਾਂ ਖ਼ਰੀਦਣ ਵਿੱਚ ਦਿਲਚਸਪੀ ਰੱਖਦਾ ਸੀ। ਆਖ਼ਰਕਾਰ ਉਨ੍ਹਾਂ ਨੂੰ ਨਵੇਂ ਪਾਠਕ ਮਿਲਣਗੇ।
+Tamil,tag_01181_01746554482.wav,/workspace/VoxCPM/voxrefsIndic/tag_01181_01746554482.wav,மணிரத்னத்தின் மௌனராகம் படத்தில் பெண் பார்க்க வரும் மோகன் வீட்டில் காத்திருக்க மழையில் உற்சாக நடனம் போடுவாரே ரேவதி
+Telugu,telugu_general_f.a6035f4d308aeddaccce.wav,/workspace/VoxCPM/voxrefsIndic/telugu_general_f.a6035f4d308aeddaccce.wav,"తండ్రిలాగానే,తను కూడా,సంస్కృత పండితుణ్ని కావాలనే కోరికతో,ఫిరోజ్,జయపూర్లోని రాష్ట్రీయ సంస్కృత సంస్థాన్ లో,చదువు పూర్తి చేసుకుని, అక్కడ,మూడేళ్లు ఫ్యాకల్టీగా పనిచేశాడు."
+Urdu,urdu_ref.wav,/workspace/VoxCPM/voxrefsIndic/urdu_ref.wav,آج ہم سب مل کر خوبصورت باغ میں خوشی سے گھومتے، باتیں کرتے اور وقت گزارتے ہیں۔

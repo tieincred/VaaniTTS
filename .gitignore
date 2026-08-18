@@ -36,6 +36,13 @@ app_local.py
 !examples/example.wav
 !examples/reference_speaker.wav
 
+# Pages demo clips (trimmed clones + reference prompts). Small enough for git.
+!docs/samples/*.wav
+!docs/refs/*.wav
+!docs/refs/*.mp3
+!docs/refs/*.csv
+!docs/refs/transcripts.txt
+
 # Model weights / checkpoints
 *.pth
 *.pt

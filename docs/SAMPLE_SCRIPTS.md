@@ -78,4 +78,4 @@ English gloss:
 
 ---
 
-When the wavs are ready, put them in `docs/samples/` as `hi_01.wav` … `en_02.wav`.
+Clips are in `docs/samples/` as `hi_01.wav` … `en_02.wav`. Clone references are in `docs/refs/`.
