@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VaaniTTS — Indic text-to-speech</title>
+  <meta name="description" content="Open-source Indic TTS for 12 languages. Fine-tuned VoxCPM2. 48 kHz." />
+  <style>
+    :root { --ink:#12202a; --teal:#0f6e68; --cream:#fbf7f0; --gold:#e8c57a; --muted:#5c574f; --line:#e4dcce; --soft:#c9d8d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; background:var(--cream); color:var(--ink); line-height:1.55; }
+    a { color:var(--teal); }
+    header { background:var(--ink); color:var(--cream); padding:56px 24px 48px; }
+    .wrap { max-width:1040px; margin:0 auto; }
+    .kicker { letter-spacing:.16em; font-size:12px; color:var(--gold); text-transform:uppercase; }
+    h1 { font-size:clamp(36px,6vw,56px); margin:10px 0 8px; font-weight:700; }
+    .lede { color:var(--soft); font-size:18px; max-width:38em; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .pill { background:rgba(255,255,255,.08); border-radius:8px; padding:10px 14px; min-width:120px; }
+    .pill span { display:block; color:var(--soft); font-size:12px; }
+    .pill b { font-size:18px; }
+    nav { margin-top:28px; display:flex; gap:12px; flex-wrap:wrap; }
+    nav a { color:var(--ink); background:var(--gold); text-decoration:none; padding:10px 14px; border-radius:8px; font-weight:600; font-size:14px; }
+    nav a.ghost { background:transparent; color:var(--cream); border:1px solid rgba(255,255,255,.2); }
+    h2 { font-size:26px; margin:0 0 8px; }
+    section { padding:56px 24px; }
+    section.alt { background:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-top:24px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    section.alt .card { background:var(--cream); }
+    .card h3 { margin:0 0 4px; font-size:20px; }
+    .card .en { color:var(--muted); font-size:13px; margin-bottom:12px; }
+    .line { font-size:14px; margin:10px 0 6px; }
+    audio { width:100%; margin-top:4px; }
+    .soon { font-size:12px; color:var(--muted); background:#fff; border:1px dashed var(--line); border-radius:8px; padding:10px; }
+    footer { background:var(--ink); color:var(--soft); padding:28px 24px; font-size:13px; }
+    footer a { color:var(--gold); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Open source for India</div>
+      <h1>VaaniTTS</h1>
+      <p class="lede">Text-to-speech for 12 Indian languages. Fine-tuned from OpenBMB VoxCPM2. Native scripts, no language tag, 48&nbsp;kHz audio.</p>
+      <div class="pills">
+        <div class="pill"><span>Languages</span><b>12</b></div>
+        <div class="pill"><span>Base</span><b>VoxCPM2</b></div>
+        <div class="pill"><span>Output</span><b>48 kHz</b></div>
+        <div class="pill"><span>License</span><b>Apache 2.0</b></div>
+      </div>
+      <nav>
+        <a href="https://huggingface.co/voicing-ai/voicing-vocal-v4-indic">Model card</a>
+        <a class="ghost" href="https://github.com/VoicingAI/indictts-finetune">Training code</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>Listen</h2>
+        <p>Same two sentences in every language. Drop wavs into <code>docs/samples/</code> as <code>hi_01.wav</code>, <code>hi_02.wav</code>, and so on.</p>
+        <div class="grid" id="langs"></div>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="wrap">
+        <h2>What you get</h2>
+        <div class="grid">
+          <div class="card"><h3>Model</h3><p><code>voicing-ai/voicing-vocal-v4-indic</code> — full VoxCPM2 fine-tune for Indic scripts, cloning, and 48&nbsp;kHz decode.</p></div>
+          <div class="card"><h3>Code</h3><p>Manifests, train/val split, LoRA or full SFT, hallucination checks, and multilingual sample generation.</p></div>
+          <div class="card"><h3>Use it for</h3><p>Voice bots, accessibility, education, and local-language media. Not for impersonation without consent.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      VaaniTTS · Tausif Iqbal and collaborators · Apache 2.0<br />
+      Built on <a href="https://github.com/OpenBMB/VoxCPM">OpenBMB VoxCPM2</a>. Fine-tune and data work by the VaaniTTS authors.
+    </div>
+  </footer>
+  <script>
+    const LANGS = [{"code": "hi", "native": "हिन्दी", "en": "Hindi", "s1": "आज सुबह की चाय के साथ अखबार पढ़ना मेरे दिन की सबसे शांत शुरुआत है।", "s2": "अगर शाम को बारिश हो जाए, तो हम छतरी लेकर बाज़ार चलेंगे और ताज़ी सब्ज़ियाँ लाएँगे।"}, {"code": "bn", "native": "বাংলা", "en": "Bengali", "s1": "আজ সকালে চা খেয়ে খবরের কাগজ পড়াটা আমার দিনের সবচেয়ে শান্ত মুহূর্ত।", "s2": "সন্ধ্যায় বৃষ্টি হলে আমরা ছাতা নিয়ে বাজারে যাব এবং তাজা সবজি কিনে আনব।"}, {"code": "mr", "native": "मराठी", "en": "Marathi", "s1": "आज सकाळी चहा सोबत वृत्तपत्र वाचणे हा माझ्या दिवसाचा सर्वात शांत क्षण असतो.", "s2": "संध्याकाळी पाऊस आला तर आपण छत्री घेऊन बाजारात जाऊ आणि ताज्या भाज्या आणू."}, {"code": "ta", "native": "தமிழ்", "en": "Tamil", "s1": "இன்று காலை தேநீர் அருந்தி செய்தித்தாள் படிப்பது என் நாளின் அமைதியான தொடக்கம்.", "s2": "மாலையில் மழை பெய்தால் குடை எடுத்துச் சென்று சந்தைக்குப் போய் புதிய காய்கறிகள் வாங்குவோம்."}, {"code": "te", "native": "తెలుగు", "en": "Telugu", "s1": "ఈరోజు ఉదయం టీ తాగుతూ వార్తాపత్రిక చదవడం నా రోజులో అత్యంత ప్రశాంతమైన క్షణం.", "s2": "సాయంత్రం వర్షం పడితే గొడుగు తీసుకుని మార్కెట్‌కి వెళ్లి తాజా కూరగాయలు తెస్తాం."}, {"code": "kn", "native": "ಕನ್ನಡ", "en": "Kannada", "s1": "ಇಂದು ಬೆಳಿಗ್ಗೆ ಚಹಾ ಕುಡಿಯುತ್ತಾ ಪತ್ರికೆ ಓದುವುದು ನನ್ನ ದಿನದ ಅత್ಯಂತ ಶಾಂತ ಕ್ಷಣ.", "s2": "ಸಂಜೆ ಮಳೆ ಬಂದರೆ ಛತ್ರಿ ತೆಗೆದುಕೊಂಡು ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗಿ ತಾಜಾ ತರಕಾರಿ ತರೋಣ."}, {"code": "ml", "native": "മലയാളം", "en": "Malayalam", "s1": "ഇന്ന് രാവിലെ ചായ കുടിച്ചുകൊണ്ട് പത്രം വായിക്കുന്നത് എന്റെ ദിവസത്തിലെ ഏറ്റവും ശാന്തമായ നിമിഷമാണ്.", "s2": "വൈകുന്നേരം മഴ പെയ്താൽ കുടയുമായി ചന്തയിൽ പോയി പുതിയ പച്ചക്കറികൾ വാങ്ങാം."}, {"code": "gu", "native": "ગુજરાતી", "en": "Gujarati", "s1": "આજે સવારે ચા સાથે અખબાર વાંચવું એ મારા દિવસની સૌથી શાંત શરૂઆત છે.", "s2": "સાંજે વરસાદ પડે તો છત્રી લઈને બજાર જઈશું અને તાજાં શાકભાજી લાવીશું."}, {"code": "pa", "native": "ਪੰਜਾਬੀ", "en": "Punjabi", "s1": "ਅੱਜ ਸਵੇਰੇ ਚਾਹ ਨਾਲ ਅਖਬਾਰ ਪੜ੍ਹਨਾ ਮੇਰੇ ਦਿਨ ਦੀ ਸਭ ਤੋਂ ਸ਼ਾਂਤ ਸ਼ੁਰੂਆਤ ਹੈ।", "s2": "ਜੇ ਸ਼ਾਮ ਨੂੰ ਮੀਂਹ ਪਿਆ ਤਾਂ ਅਸੀਂ ਛਤਰੀ ਲੈ ਕੇ ਬਾਜ਼ਾਰ ਜਾਵਾਂਗੇ ਅਤੇ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਲਿਆਵਾਂਗੇ।"}, {"code": "or", "native": "ଓଡ଼ିଆ", "en": "Odia", "s1": "ଆଜି ସକାଳେ ଚା ସହିତ ଖବରକାଗଜ ପଢ଼ିବା ମୋ ଦିନର ସବୁଠାରୁ ଶାନ୍ତ ଆରମ୍ଭ।", "s2": "ଯଦି ସନ୍ଧ୍ୟାରେ ବର୍ଷା ହୁଏ ତେବେ ଆମେ ଛତା ନେଇ ବଜାରକୁ ଯିବୁ ଏବଂ ତାଜା ପନିପରିବା ଆଣିବୁ।"}, {"code": "ur", "native": "اردو", "en": "Urdu", "s1": "آج صبح چائے کے ساتھ اخبار پڑھنا میرے دن کی سب سے پرسکون ابتدا ہے۔", "s2": "اگر شام کو بارش ہو جائے تو ہم چھتری لے کر بازار جائیں گے اور تازہ سبزیاں لائیں گے۔"}, {"code": "en", "native": "English", "en": "English", "s1": "This morning I sat with a cup of tea and let the city wake up around me.", "s2": "If it rains this evening, we will take an umbrella to the market and bring home fresh vegetables."}];
+    const root = document.getElementById("langs");
+    LANGS.forEach((L) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = "<h3>" + L.native + "</h3><div class='en'>" + L.en + "</div>";
+      [1, 2].forEach((n) => {
+        const src = "samples/" + L.code + "_0" + n + ".wav";
+        const text = n === 1 ? L.s1 : L.s2;
+        const wrap = document.createElement("div");
+        wrap.innerHTML = "<div class='line'>" + n + ". " + text + "</div>";
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.preload = "none";
+        audio.src = src;
+        audio.addEventListener("error", () => {
+          const box = document.createElement("div");
+          box.className = "soon";
+          box.textContent = L.code + "_0" + n + ".wav — add this file to docs/samples/";
+          audio.replaceWith(box);
+        });
+        wrap.appendChild(audio);
+        card.appendChild(wrap);
+      });
+      root.appendChild(card);
+    });
+  </script>
+</body>
+</html>
