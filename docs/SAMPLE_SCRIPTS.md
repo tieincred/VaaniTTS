@@ -78,4 +78,4 @@ English gloss:
 
 ---
 
-When the wavs are ready, put them in `voicing-vocal-v4-indic/samples/` and tell me. I will attach them to the GitHub Pages grid and the model card.
+When the wavs are ready, put them in `docs/samples/` as `hi_01.wav` … `en_02.wav`.

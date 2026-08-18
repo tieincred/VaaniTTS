@@ -6,8 +6,8 @@ Open-source **Indic text-to-speech** for 12 languages. Fine-tuned from [OpenBMB 
 
 | | |
 |---|---|
-| **Model** | [voicing-ai/voicing-vocal-v4-indic](https://huggingface.co/voicing-ai/voicing-vocal-v4-indic) |
-| **Samples** | [GitHub Pages](https://voicingai.github.io/indictts-finetune/) |
+| **Model** | [TieIncred/VaaniTTS](https://huggingface.co/TieIncred/VaaniTTS) |
+| **Samples** | [GitHub Pages](https://tieincred.github.io/VaaniTTS/) |
 | **Training guide** | [README_INDIC_FINETUNING.md](./README_INDIC_FINETUNING.md) |
 | **Upstream VoxCPM** | [README_UPSTREAM_VOXCPM.md](./README_UPSTREAM_VOXCPM.md) |
 | **License** | Apache 2.0 |
@@ -19,7 +19,7 @@ No language tag at inference. Native script in, 48 kHz audio out. Voice cloning 
 ```python
 from voxcpm import VoxCPM
 
-model = VoxCPM.from_pretrained("voicing-ai/voicing-vocal-v4-indic")
+model = VoxCPM.from_pretrained("TieIncred/VaaniTTS")
 wav = model.generate("नमस्कार, तुम्ही कसे आहात?")
 ```
 
@@ -27,7 +27,7 @@ Full fine-tune checkpoint:
 
 ```bash
 python scripts/test_voxcpm_ft_infer.py \
-    --ckpt_dir /path/to/voicing-vocal-v4-indic \
+    --ckpt_dir /path/to/VaaniTTS \
     --text "நான் நன்றாக இருக்கிறேன்." \
     --output out.wav
 ```
@@ -36,7 +36,7 @@ Voice cloning:
 
 ```bash
 python scripts/test_voxcpm_ft_infer.py \
-    --ckpt_dir /path/to/voicing-vocal-v4-indic \
+    --ckpt_dir /path/to/VaaniTTS \
     --text "..." \
     --prompt_audio ref.wav \
     --prompt_text "transcript of the reference" \
@@ -89,7 +89,7 @@ If you use VaaniTTS, cite this release and VoxCPM2:
   author={Iqbal, Tausif and collaborators},
   year={2026},
   howpublished={Hugging Face},
-  url={https://huggingface.co/voicing-ai/voicing-vocal-v4-indic}
+  url={https://huggingface.co/TieIncred/VaaniTTS}
 }
 ```
 

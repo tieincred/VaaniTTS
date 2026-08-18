@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = Path("/Users/tausifiqbal/Documents/indicfinetuned/voicing-vocal-v4-indic/SAMPLE_SCRIPTS.md")
+SCRIPTS = Path(__file__).with_name("SAMPLE_SCRIPTS.md")
 OUT = Path(__file__).with_name("index.html")
 
 NATIVE = {
@@ -117,8 +117,8 @@ HTML = r"""<!DOCTYPE html>
         <div class="pill"><span>License</span><b>Apache 2.0</b></div>
       </div>
       <nav>
-        <a href="https://huggingface.co/voicing-ai/voicing-vocal-v4-indic">Model card</a>
-        <a class="ghost" href="https://github.com/VoicingAI/indictts-finetune">Training code</a>
+        <a href="https://huggingface.co/TieIncred/VaaniTTS">Model card</a>
+        <a class="ghost" href="https://github.com/tieincred/VaaniTTS">Training code</a>
       </nav>
     </div>
   </header>
@@ -134,7 +134,7 @@ HTML = r"""<!DOCTYPE html>
       <div class="wrap">
         <h2>What you get</h2>
         <div class="grid">
-          <div class="card"><h3>Model</h3><p><code>voicing-ai/voicing-vocal-v4-indic</code> — full VoxCPM2 fine-tune for Indic scripts, cloning, and 48&nbsp;kHz decode.</p></div>
+          <div class="card"><h3>Model</h3><p><code>TieIncred/VaaniTTS</code> — full VoxCPM2 fine-tune for Indic scripts, cloning, and 48&nbsp;kHz decode.</p></div>
           <div class="card"><h3>Code</h3><p>Manifests, train/val split, LoRA or full SFT, hallucination checks, and multilingual sample generation.</p></div>
           <div class="card"><h3>Use it for</h3><p>Voice bots, accessibility, education, and local-language media. Not for impersonation without consent.</p></div>
         </div>
