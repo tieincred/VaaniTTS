@@ -151,40 +151,26 @@ HTML = r"""<!DOCTYPE html>
     const LANGS = __LANGS__;
     const REF_EXT = {mr: "mp3"};
     const root = document.getElementById("langs");
+    const clip = (rel) => new URL(rel, document.baseURI).href;
+    const player = (rel) => {
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = clip(rel);
+      return audio;
+    };
     LANGS.forEach((L) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = "<h3>" + L.native + "</h3><div class='en'>" + L.en + "</div>";
       const refWrap = document.createElement("div");
       refWrap.innerHTML = "<div class='line'>Reference</div>";
-      const refAudio = document.createElement("audio");
-      refAudio.controls = true;
-      refAudio.preload = "none";
-      refAudio.src = "refs/" + L.code + "." + (REF_EXT[L.code] || "wav");
-      refAudio.addEventListener("error", () => {
-        const box = document.createElement("div");
-        box.className = "soon";
-        box.textContent = "reference missing";
-        refAudio.replaceWith(box);
-      });
-      refWrap.appendChild(refAudio);
+      refWrap.appendChild(player("refs/" + L.code + "." + (REF_EXT[L.code] || "wav")));
       card.appendChild(refWrap);
       [1, 2].forEach((n) => {
-        const src = "samples/" + L.code + "_0" + n + ".wav";
-        const text = n === 1 ? L.s1 : L.s2;
         const wrap = document.createElement("div");
-        wrap.innerHTML = "<div class='line'>" + n + ". " + text + "</div>";
-        const audio = document.createElement("audio");
-        audio.controls = true;
-        audio.preload = "none";
-        audio.src = src;
-        audio.addEventListener("error", () => {
-          const box = document.createElement("div");
-          box.className = "soon";
-          box.textContent = L.code + "_0" + n + ".wav — add this file to docs/samples/";
-          audio.replaceWith(box);
-        });
-        wrap.appendChild(audio);
+        wrap.innerHTML = "<div class='line'>" + n + ". " + (n === 1 ? L.s1 : L.s2) + "</div>";
+        wrap.appendChild(player("samples/" + L.code + "_0" + n + ".wav"));
         card.appendChild(wrap);
       });
       root.appendChild(card);
