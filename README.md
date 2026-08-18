@@ -1,13 +1,13 @@
-# VaaniTTS
+# VoxCPM2 Indic
 
-Open-source **Indic text-to-speech** for 12 languages. Fine-tuned from [OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM). Apache 2.0.
+[OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM) fine-tuned for 12 Indic languages. Apache 2.0.
 
 **Hindi · Bengali · Marathi · Tamil · Telugu · Kannada · Malayalam · Gujarati · Punjabi · Odia · Urdu · English**
 
 | | |
 |---|---|
-| **Model** | [TieIncred/VaaniTTS](https://huggingface.co/TieIncred/VaaniTTS) |
-| **Samples** | [GitHub Pages](https://tieincred.github.io/VaaniTTS/) |
+| **Model** | [TieIncred/VoxCPM2-Indic](https://huggingface.co/TieIncred/VoxCPM2-Indic) |
+| **Samples** | [GitHub Pages](https://tieincred.github.io/VoxCPM2-Indic/) |
 | **Training guide** | [README_INDIC_FINETUNING.md](./README_INDIC_FINETUNING.md) |
 | **Upstream VoxCPM** | [README_UPSTREAM_VOXCPM.md](./README_UPSTREAM_VOXCPM.md) |
 | **License** | Apache 2.0 |
@@ -19,7 +19,7 @@ No language tag at inference. Native script in, 48 kHz audio out. Voice cloning 
 ```python
 from voxcpm import VoxCPM
 
-model = VoxCPM.from_pretrained("TieIncred/VaaniTTS")
+model = VoxCPM.from_pretrained("TieIncred/VoxCPM2-Indic")
 wav = model.generate("नमस्कार, तुम्ही कसे आहात?")
 ```
 
@@ -27,7 +27,7 @@ Full fine-tune checkpoint:
 
 ```bash
 python scripts/test_voxcpm_ft_infer.py \
-    --ckpt_dir /path/to/VaaniTTS \
+    --ckpt_dir /path/to/VoxCPM2-Indic \
     --text "நான் நன்றாக இருக்கிறேன்." \
     --output out.wav
 ```
@@ -36,7 +36,7 @@ Voice cloning:
 
 ```bash
 python scripts/test_voxcpm_ft_infer.py \
-    --ckpt_dir /path/to/VaaniTTS \
+    --ckpt_dir /path/to/VoxCPM2-Indic \
     --text "..." \
     --prompt_audio ref.wav \
     --prompt_text "transcript of the reference" \
@@ -54,7 +54,7 @@ python scripts/test_voxcpm_ft_infer.py \
 | `scripts/halluc_sweep_indic.py` | Runaway / hallucination checks |
 | `docs/` | Public sample page (GitHub Pages) |
 
-This is a VoxCPM2 fork. Data, Indic configs, evaluation, and the released checkpoint are from the VaaniTTS authors. Architecture and base weights are from OpenBMB.
+This repo is a VoxCPM2 fork. Indic data prep, configs, and the released checkpoint are from this fine-tune. Architecture and base weights are from OpenBMB.
 
 ## Training in one page
 
@@ -81,15 +81,15 @@ Record or generate the two shared prompts in [docs/SAMPLE_SCRIPTS.md](./docs/SAM
 
 ## Citation
 
-If you use VaaniTTS, cite this release and VoxCPM2:
+If you use this checkpoint, cite the fine-tune and VoxCPM2:
 
 ```bibtex
-@misc{iqbal2026vaanitts,
-  title={VaaniTTS: Open Indic Text-to-Speech},
+@misc{iqbal2026voxcpm2indic,
+  title={VoxCPM2 Indic},
   author={Iqbal, Tausif and collaborators},
   year={2026},
   howpublished={Hugging Face},
-  url={https://huggingface.co/TieIncred/VaaniTTS}
+  url={https://huggingface.co/TieIncred/VoxCPM2-Indic}
 }
 ```
 
